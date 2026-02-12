@@ -866,9 +866,17 @@ def main():
     application.add_handler(CallbackQueryHandler(button_callback))
     
     # Start the bot
-    print("Email Bot is starting...")
-    print(f"Email account: {EMAIL_ADDRESS}")
-    application.run_polling(allowed_updates=Update.ALL_TYPES)
+    print("✅ Email Bot is starting...")
+    print(f"📧 Email account: {EMAIL_ADDRESS}")
+    print(f"👥 Receiver groups: {list(RECEIVER_GROUPS.keys())}")
+    print("⏳ Bot is running and waiting for messages...\n")
+    
+    try:
+        application.run_polling(allowed_updates=Update.ALL_TYPES)
+    except KeyboardInterrupt:
+        print("\n⏸️ Bot stopped by user")
+    except Exception as e:
+        print(f"❌ Error: {e}")
 
 if __name__ == '__main__':
     main()
