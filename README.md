@@ -18,16 +18,6 @@ A powerful Telegram bot that allows you to send emails directly through Telegram
 - 📨 Automatic email sending via Gmail SMTP
 - ⏰ Support for date ranges and single dates
 
-## Predefined Receiver Groups
-
-The bot comes with 3 pre-configured receiver groups:
-
-| Group | Main Receiver | CC Recipients |
-|-------|--------------|----------------|
-| **👥 HR + Managers** | hr@acodez.in | jamsheer.k, sanjay.shankar, sanesh.p |
-| **🤝 HR** | hr@acodez.in | (None) |
-| **🧪 Testing Team** | salmanulharrish.sh@gmail.com | salmanul.haris, salmanul.haris+1 |
-
 ## Setup
 
 ### 1. Create a Telegram Bot
@@ -41,24 +31,37 @@ The bot comes with 3 pre-configured receiver groups:
 - Use this app password in the .env file (NOT your regular Gmail password)
 
 ### 3. Customize Receiver Groups (Optional)
-Edit the `RECEIVER_GROUPS` dictionary in `bot.py` to add your own groups:
-```python
-RECEIVER_GROUPS = {
-    'your_group': {
-        'name': '📌 Your Group Name',
-        'receiver': 'main@email.com',
-        'cc': ['cc1@email.com', 'cc2@email.com']
-    }
+Receiver groups are now configured in the `.env` file using JSON format. Edit the `RECEIVER_GROUPS` variable to add your own groups with the following structure:
+- `name`: Display name with emoji
+- `receiver`: Main recipient email
+- `cc`: Array of CC email addresses
+
+Example format (edit in the `.env` file shown in step 4):
+```json
+{
+  "your_group": {
+    "name": "📌 Your Group Name",
+    "receiver": "main@email.com",
+    "cc": ["cc1@email.com", "cc2@email.com"]
+  }
 }
 ```
 
 ### 4. Environment Variables
-Create/Update the `.env` file:
-```
+Create a `.env` file in the project root with the following content:
+
+```env
+BOT_TOKEN=your_telegram_bot_token_here
 TELEGRAM_BOT_TOKEN=your_telegram_bot_token_here
 EMAIL_ADDRESS=your_email@gmail.com
 EMAIL_PASSWORD=your_gmail_app_password_here
+ALLOWED_USER_ID=your_telegram_user_id
+
+# Receiver Groups Configuration (JSON format)
+RECEIVER_GROUPS={"hr_managers":{"name":"👥 HR + Managers","receiver":"hr@acodez.in","cc":["jamsheer.k@acodez.in","sanjay.shankar@acodez.in","sanesh.p@acodez.in"]},"hr":{"name":"🤝 HR","receiver":"hr@acodez.in","cc":[]},"testing":{"name":"🧪 Testing Team","receiver":"salmanulharrish.sh@gmail.com","cc":["salmanul.haris@acodez.co.in","salmanul.haris+1@acodez.co.in"]}}
 ```
+
+**Note:** Replace the example values with your actual credentials and customize the receiver groups as needed.
 
 ### 5. Install Dependencies
 ```bash
