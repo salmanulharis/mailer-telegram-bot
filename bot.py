@@ -1,4 +1,5 @@
 import os
+import json
 import smtplib
 from datetime import datetime
 from email.mime.text import MIMEText
@@ -14,6 +15,29 @@ load_dotenv()
 BOT_TOKEN = os.getenv('TELEGRAM_BOT_TOKEN')
 EMAIL_ADDRESS = os.getenv('EMAIL_ADDRESS')
 EMAIL_PASSWORD = os.getenv('EMAIL_PASSWORD')
+
+# Load receiver groups from environment
+try:
+    RECEIVER_GROUPS = json.loads(os.getenv('RECEIVER_GROUPS', '{}'))
+except json.JSONDecodeError:
+    print("Warning: Invalid RECEIVER_GROUPS format in .env, using default groups")
+    RECEIVER_GROUPS = {
+        'hr_managers': {
+            'name': '👥 HR + Managers',
+            'receiver': 'hr@acodez.in',
+            'cc': ['jamsheer.k@acodez.in', 'sanjay.shankar@acodez.in', 'sanesh.p@acodez.in']
+        },
+        'hr': {
+            'name': '🤝 HR',
+            'receiver': 'hr@acodez.in',
+            'cc': []
+        },
+        'testing': {
+            'name': '🧪 Testing Team',
+            'receiver': 'salmanulharrish.sh@gmail.com',
+            'cc': ['salmanul.haris@acodez.co.in', 'salmanul.haris+1@acodez.co.in']
+        }
+    }
 
 # Preset messages
 PRESET_MESSAGES = {
@@ -33,25 +57,6 @@ PRESET_MESSAGES = {
         'subject': 'Half Day Leave + Work From Home Request',
         'body': 'Hi,\n\nI am writing to request a half day leave on [date] and work from home for the rest of the day[reason].\n\nI will be fully available online and will ensure all my tasks are completed as scheduled.\n\nThank you for your understanding.\n\nBest regards,\nSalmanul Haris'
     },
-}
-
-# Receiver groups with main person and CCs
-RECEIVER_GROUPS = {
-    'hr_managers': {
-        'name': '👥 HR + Managers',
-        'receiver': 'hr@acodez.in',
-        'cc': ['jamsheer.k@acodez.in', 'sanjay.shankar@acodez.in', 'sanesh.p@acodez.in']
-    },
-    'hr': {
-        'name': '🤝 HR',
-        'receiver': 'hr@acodez.in',
-        'cc': []
-    },
-    'testing': {
-        'name': '🧪 Testing Team',
-        'receiver': 'salmanulharrish.sh@gmail.com',
-        'cc': ['salmanul.haris@acodez.co.in', 'salmanul.haris+1@acodez.co.in']
-    }
 }
 
 async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
